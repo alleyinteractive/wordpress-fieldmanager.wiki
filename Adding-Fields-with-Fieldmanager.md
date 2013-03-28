@@ -18,25 +18,6 @@ public function get_fields() {
 	);
 }
 ```
-Fields can also be grouped.  Below is an array that groups multiple text fields.
-```php
-array(
-	'sample-text-group' => new Fieldmanager_Group( array(
-		'name' => 'text-group',
-		'label' => null,
-		'children' => array(
-			'text-group1' => new Fieldmanager_Textfield( array(
-				'label' => __('Text Group 1'),
-				'name' => 'text-group1',
-			) ),
-			'text-group2' => new Fieldmanager_Textfield( array(
-				'label' => __('Text Group 2'),
-				'name' => 'text-group2',
-			) ),
-		)
-	) )
-);
-```
 
 Now lets look at some of the different input types:
 ### Text Area
@@ -71,10 +52,71 @@ Select boxes can be populated with taxonomy data.  Below uses categories.
 	)
 ) )
 ```
+You can also populate the selects with custom data.
+```php
+'sample-select' => new Fieldmanager_Select( array(
+	'first_element' => array( '', '' ),
+	'label' => null,
+	'name' => 'sample-select',
+	'data' => some_custom_data_function(),
+) ),
+```
+where the data function returns keyed array with a name and a value key.
+```php
+function some_custom_data_function() {
+	return array(
+		'0' => array('name' => 'some-name', 'value'=>'some-value'),
+	);
+}
+```
+##Grouping Fields
+Fields can also be grouped.  Below is an array that groups multiple text fields and a select.
+```php
+array(
+	'sample-group' => new Fieldmanager_Group( array(
+		'name' => 'some-group',
+		'label' => null,
+		'children' => array(
+			'text-group1' => new Fieldmanager_Textfield( array(
+				'label' => __('Text Group 1'),
+				'name' => 'text-group1',
+			) ),
+			'text-group2' => new Fieldmanager_Textfield( array(
+				'label' => __('Text Group 2'),
+				'name' => 'text-group2',
+			) ),
+			'sample-select' => new Fieldmanager_Select( array(
+				'first_element' => array( '', '' ),
+				'label' => null,
+				'name' => 'sample-select',
+				'taxonomy' => 'category',
+				'taxonomy_args' => array(
+					'orderby' => 'name',
+					'hide_empty' => false
+				)
+			) ),
+		)
+	) )
+);
+```
 
-
-
-
-
-
+###Draggable Groups
+We can also make it so that items within a group can be dragged and re-ordered and have new items added on the fly.
+```php
+'custom_dynamic_group' => new Fieldmanager_Group( array(
+	'name' => 'some-name', 
+	'label' => 'Custom Draggable Dynamic Group',
+	'limit'              => 0,
+	'starting_count'     => 0,
+	'add_more_label'     => 'Add more',
+	'sortable'           => True,
+	'collapsible' => True,
+	'children' => array(
+		'text-group1' => new Fieldmanager_Textfield( array(
+			'label' => __('Text Group 1'),
+			'name' => 'text-group1',
+		) ),
+	)
+) )
+```
 
