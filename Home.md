@@ -6,4 +6,4 @@ https://github.com/alleyinteractive/wordpress-fieldmanager/wiki/Adding-Fields-wi
 
 If you want to build a plugin ontop of the Fieldmanager framework, go here:
 
-https://github.com/alleyinteractive/wordpress-fieldmanager/wiki/Creating-a-New-Fieldmanager-Plugins
+https://github.com/alleyinteractive/wordpress-fieldmanager/wiki/Creating-New-Fieldmanager-Plugins
