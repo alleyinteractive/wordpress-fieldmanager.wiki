@@ -7,5 +7,3 @@ Using this template, you can create new Fieldmanager classes that extend the fun
 Some example plugins can be found below:
 
 https://github.com/alleyinteractive/wordpress-fieldmanager-sidebar
-
-https://github.com/alleyinteractive/wordpress-fieldmanager-terms
