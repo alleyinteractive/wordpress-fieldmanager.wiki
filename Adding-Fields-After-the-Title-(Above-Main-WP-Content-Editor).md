@@ -36,3 +36,5 @@ function ai_after_title_fm_fields() {
 }
 add_action( 'fm_post_post', 'ai_after_title_fm_fields' );
 ```
+
+Once executed properly, you should be able to now drag other draggable meta boxes in and out of this context.
