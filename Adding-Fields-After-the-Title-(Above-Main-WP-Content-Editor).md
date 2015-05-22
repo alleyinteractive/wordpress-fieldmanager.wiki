@@ -1,6 +1,6 @@
 Adding FM fields above the WP main content editor is a fairly simple process that can be broken down into three basic steps:
 
-1. Render the meta boxes to appear in some uniquely defined context. Here, `'ai_after_title'` is used--_(uniquely defined context as in **not** `'normal'`, `'side'`, or `'advanced'`)_.
+1. Render the meta boxes to appear in some uniquely defined context--_(uniquely defined context as in **not** `'normal'`, `'side'`, or `'advanced'`)_. Here, `'ai_after_title'` is used.
 2. `unset` the unique context from `$wp_meta_boxes['post']`.
 3. Set the `$context` argument of any `$fm->add_meta_box()` calls to match the unique context from above. 
 
